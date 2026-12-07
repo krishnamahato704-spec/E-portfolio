@@ -66,6 +66,7 @@
  body[data-route=resume] .print-actions {display:flex;flex-direction:column;gap:12px;margin:28px 0;align-items:stretch}
  body[data-route=resume] .print-actions .button {justify-content:space-between;padding-inline:20px;min-height:54px}
  body[data-route=resume] .resume-preview {grid-column:2;grid-row:1;background:#9e3d2d;border:0;border-radius:4px;padding:32px;box-shadow:12px 12px 0 #e4c5af;position:relative}
+ body[data-route=resume] .resume-preview > p {color:#fff5e7}
  body[data-route=resume] .resume-preview-label {font-size:.875rem;color:#fff5e7;margin-bottom:24px;border:0;line-height:1.5;gap:20px}
  body[data-route=resume] .resume-paper {padding:36px;background:#fffdf8;border:0;border-top:4px solid #ff5738;max-width:620px;min-height:660px;box-shadow:0 10px 40px #38281f40;transform:none}
  body[data-route=resume] .resume-paper>span {font-size:.875rem;line-height:1.5;color:#584d43}
