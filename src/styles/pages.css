@@ -76,3 +76,9 @@
  .resume-overview {grid-template-columns:1fr;gap:28px}.resume-preview {padding:16px}.resume-preview-label {font-size:.65rem}.resume-paper {padding:20px;min-height:470px}.resume-web-summary {padding:24px 18px}.resume-section .qualification {grid-template-columns:1fr}.resume-contact-bar {font-size:.8rem}
  .editor-fields {grid-template-columns:1fr}.editor-section {padding:14px 16px}.dialog-toolbar {flex-wrap:wrap;padding:12px}.dialog-toolbar>span {display:none}.viewer-toolbar {padding:10px 12px}.viewer-toolbar h2 {font-size:.85rem}.viewer-toolbar .button {font-size:.8rem;padding:8px 12px}.viewer-content {padding:10px}
 }
+
+/* User-controlled internship video; no autoplay or background download. */
+.experience-video {grid-column:1/-1;width:100%;max-width:720px;justify-self:center;margin:8px 0 0}
+.experience-video video {display:block;width:100%;height:auto;background:var(--ink);border-radius:6px}
+.experience-video figcaption {margin-top:12px;color:var(--muted);font-size:.9rem;line-height:1.6}
+@media print {.experience-video video {display:none}}
