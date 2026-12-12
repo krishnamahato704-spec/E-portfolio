@@ -1,3 +1,4 @@
+import {wireReadingPack,wireStudyLinks} from './reading-pack.js?v=editorial-20261004';
 import {wireCollections} from './collections.js?v=editorial-20261004';
 import {initNavigation} from './navigation.js?v=editorial-20261004';
 import {initMotion,cleanupMotion} from './motion.js?v=editorial-20261004';
@@ -19,6 +20,15 @@ function wire(){
   document.querySelector('#contact-status').textContent='Your email draft is ready to open. If no email app opens, use the email address alongside this form. Nothing has been sent by this website.';
  });
  wireCollections();
+ if(route==='resources'){wireReadingPack(base);wireStudyLinks();}
+ for(const button of document.querySelectorAll('[data-video-time]')){
+  button.addEventListener('click',()=>{
+   const video=button.closest('figure').querySelector('video');
+   video.currentTime=Number(button.dataset.videoTime);
+   video.focus();
+   video.play().catch(()=>{video.focus();});
+  });
+ }
  wireViewer();
  initAcademicCards();
  document.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{if(!im.alt){im.remove();return;}const note=document.createElement('p');note.className='image-error';note.textContent=im.alt+' — image temporarily unavailable.';im.replaceWith(note)},{once:true}));

@@ -1,54 +1,54 @@
 {
   "404": {
-    "hash": "dec6e7e479a97f56a3a977d371f5f84f08fd40445a2b2dc5f9a4e1eaf81375eb",
-    "lastmod": "2026-10-16"
+    "hash": "63b4e3fd9f3936c02357a0138da7787b521774f1495b99c9ce8bfc622303449c",
+    "lastmod": "2026-12-12"
   },
   "home": {
-    "hash": "a53d9f9db4630064fb6a18a0c24fff2666142e355fad4f6ee0804ad47adb8f62",
-    "lastmod": "2026-12-07"
+    "hash": "757c7189f57edf53d8cfc1c40423c99424932bbc04308945a6141395bc4094a3",
+    "lastmod": "2026-12-12"
   },
   "profile": {
-    "hash": "936c58c89054e42b96e13bd6d7c70a73e441fec0d50f2471f9c6a9773c7e101c",
-    "lastmod": "2026-11-11"
+    "hash": "dd0acdeb4b3d5fd57cd2f609a806ae7ceeb6ac4ac442e704e8dbfae8db1e7482",
+    "lastmod": "2026-12-12"
   },
   "teaching": {
-    "hash": "0c0fd2b1c346dfabdd1261cd2a455d5a9736f6b1c2cc1a8e2e1ae10f4d2409b4",
-    "lastmod": "2026-12-07"
+    "hash": "0361825273e2a5c9dff8f5159fe4d5c8afceaa7553e53a811e43ccd8a0272045",
+    "lastmod": "2026-12-12"
   },
   "resources": {
-    "hash": "f778d5f14fc194c50d127698e634fd53b4bfe9fc9eb02c433a74546f2d1e288d",
-    "lastmod": "2026-11-11"
+    "hash": "559eff1d5e24135c5eeff3cc6d948044ea6a48cbcb8812f3b2017ea2f726be53",
+    "lastmod": "2026-12-12"
   },
   "credentials": {
-    "hash": "368046fb41e9a883595d3c9f148670ccdaf637ceff1e6f10e1a3e1fc3e5e21fb",
-    "lastmod": "2026-10-16"
+    "hash": "2fae6ffcf671e21e1479c4a05dbb9315fd1df9b5afd16a4d3aa7956abe704e74",
+    "lastmod": "2026-12-12"
   },
   "contact": {
-    "hash": "4c33543d3db2bda8b273f2bfc330890c56f0bf7959960893943cba384068c764",
-    "lastmod": "2026-10-16"
+    "hash": "ea65242d4e4235a3684a1f2cb941f1ee193b424379f249718acd00cea9e5609f",
+    "lastmod": "2026-12-12"
   },
   "resume": {
-    "hash": "5972fca123c8a72b098b348a0d2018cc5e12d897c19297796f58b3ff6fe922fe",
-    "lastmod": "2026-12-07"
+    "hash": "8f6bb52de8e7b3aa60fe12627e34a90cf82b7960926450786d16f040629e2d05",
+    "lastmod": "2026-12-12"
   },
   "pehchaan": {
-    "hash": "628804d3dee8afe068dfea416a148b47f132bada2809a5983523ab351cc6b3a0",
-    "lastmod": "2026-10-16"
+    "hash": "95c49148ebca14067e6ef30044444bbde8dc2b2414a001a0e3c9c648fa4eb745",
+    "lastmod": "2026-12-12"
   },
   "observation": {
-    "hash": "587ed250387449d3e5c9749e92f7684b5ac1c6f9fbf49e6e35bbb070ab90f05b",
-    "lastmod": "2026-10-16"
+    "hash": "ee1ca081aaf157ab47ff57e99399a26b197dda64bdb07565c2182c2b61457a56",
+    "lastmod": "2026-12-12"
   },
   "democracy": {
-    "hash": "39a96c81746fc51d688c279ecaf88e589ccf8a263687ba1dd7f4a6e60ccd2a5c",
-    "lastmod": "2026-10-16"
+    "hash": "d7a0b92740f26b6a0a28b3878958c239358281484f3bd4805940d8e1083ecbc4",
+    "lastmod": "2026-12-12"
   },
   "gallery": {
-    "hash": "13fb3026f4320663d73f77c15301f0c1a94c255f55852773a7e3029ac4f82567",
-    "lastmod": "2026-10-16"
+    "hash": "c1ae9ff2bfc282c34c4b6159aaa9a744496aaf4f3b96d75b65252b47f8d5772b",
+    "lastmod": "2026-12-12"
   },
   "admin": {
-    "hash": "cdbe5116675fc56c6245ab964fcce6bb800333fa6eca31f99af8333caa8281bb",
-    "lastmod": "2026-10-16"
+    "hash": "05db98342cb28d7124b1ffc4eb8fe235fd9db7f6d7249f5a28d0880a7c1db50f",
+    "lastmod": "2026-12-12"
   }
 }

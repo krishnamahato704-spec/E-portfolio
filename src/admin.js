@@ -1,7 +1,7 @@
 import {wireCollections} from './collections.js?v=editorial-20261004';
 import {recruitmentGaps} from './recruiter.js?v=editorial-20261004';
 import {loadContent,signIn,signOut,saveContent,uploadFile,validateFile} from './cloud.js?v=editorial-20261004';
-import {CURRENT_SCHEMA_VERSION,mergeContent,validateContent} from './content.js?v=editorial-20261004';
+import {CURRENT_SCHEMA_VERSION,contentSignature,mergeContent,validateContent} from './content.js?v=editorial-20261004';
 import {esc,view,routes} from './views.js?v=editorial-20261004';
 let session=null, draft=null, version=null, dirty=false, base='./',busy=false;
 const schemas={
@@ -31,8 +31,31 @@ function uploadControl(scope,index,key){
  const label=key==='cv'?'Upload CV (PDF)':key==='url'?'Upload resource file (PDF, DOCX, PPTX, image)':key==='image'&&scope==='resources'?'Upload thumbnail / preview image':'Upload an image';
  return `<label class="upload-control">${label}<input type="file" data-upload="${key}" data-scope="${scope}" ${index!==undefined?`data-index="${index}"`:''} accept="${key==='cv'?'.pdf':key==='url'?'.pdf,.docx,.pptx,.jpg,.jpeg,.png,.webp':'.jpg,.jpeg,.png,.webp'}"><small>Maximum 6 MB. Upload reviewed copies only; these files are public.</small></label>`;
 }
+async function checkRelease(){
+ const feedback=document.querySelector('#deployment-feedback');
+ const button=document.querySelector('#check-release');
+ const saved=version;
+ button.disabled=true;
+ feedback.textContent='Checking the published record and this website…';
+ try{
+  const [row,response]=await Promise.all([loadContent(),fetch(base+'release.json',{cache:'no-store'})]);
+  if(!response.ok)throw Error();
+  const release=await response.json();
+  if(!release.version||!release.contentDigest)throw Error();
+  const bytes=new TextEncoder().encode(contentSignature(mergeContent(row.content)));
+  const hash=await crypto.subtle.digest('SHA-256',bytes);
+  const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  if(version!==saved)return;
+  const stale=row.updated_at!==saved?' A newer record exists. Export your draft before reloading.':'';
+  const state=digest===release.contentDigest?'matches the published content.':'has different content. Check the deployment log and retry after the build finishes.';
+  feedback.textContent='Build '+release.version+' on '+location.host+' '+state+stale;
+ }catch{
+  if(version===saved)feedback.textContent='Could not verify this build. Check your connection and try again. Your draft has not changed.';
+ }finally{button.disabled=false;}
+}
+
 function editor(){
- document.querySelector('#studio').innerHTML=`<div class="studio-toolbar"><button class="button light" id="preview">Preview changes</button><button class="button light" id="publish">Publish changes</button><button class="button light" id="export">Export draft</button><button class="button light" id="logout">Sign out</button></div><p class="studio-message" id="studio-status" role="status">Loaded the current online content. No changes published.</p><p class="admin-note">Edit text and attach files below. Removing a file here removes its reference; the stored file is retained. Export a draft before leaving if you want to keep unpublished changes.</p><aside class="recruiter-checklist"><h2>Recruiter readiness</h2><p id="readiness-status" role="status"></p><ul id="readiness-list"></ul><p>Keep dates, qualification status and boards of interest accurate. Add only evidence you are ready to share publicly.</p></aside><details class="editor-section" open><summary>Profile & contact</summary><div class="editor-fields">${Object.entries(profileFields).map(([k,l])=>field(k,l,draft.profile[k],'profile')).join('')}${uploadControl('profile',undefined,'portrait')}${uploadControl('profile',undefined,'cv')}</div></details><details class="editor-section"><summary>About & skills</summary><div class="editor-fields">${[['about','About me'],['preparation','Additional preparation'],['competencies','Skills (one per line)']].map(([k,l])=>field(k,l,draft[k],'root')).join('')}</div></details>${Object.entries(schemas).map(([scope,s])=>`<details class="editor-section"><summary>${s.label} (${draft[scope].length})</summary>${draft[scope].map((item,i)=>{
+ document.querySelector('#studio').innerHTML=`<div class="studio-toolbar"><button class="button light" id="preview">Preview changes</button><button class="button light" id="publish">Publish changes</button><button class="button light" id="export">Export draft</button><button class="button light" id="logout">Sign out</button></div><p class="studio-message" id="studio-status" role="status">${dirty?'Unpublished changes. Preview before publishing.':'Editing a copy of the published record.'}</p><div class="deployment-state"><p>Published record saved ${esc(new Date(version).toLocaleString())}. Previews show your draft. This website updates after a successful build.</p><button type="button" class="button light" id="check-release">Check this deployment</button><p role="status" id="deployment-feedback"></p></div><p class="admin-note">Edit text and attach files below. Removing a file here removes its reference; the stored file is retained. Export a draft before leaving if you want to keep unpublished changes.</p><aside class="recruiter-checklist"><h2>Recruiter readiness</h2><p id="readiness-status" role="status"></p><ul id="readiness-list"></ul><p>Keep dates, qualification status and boards of interest accurate. Add only evidence you are ready to share publicly.</p></aside><details class="editor-section" open><summary>Profile & contact</summary><div class="editor-fields">${Object.entries(profileFields).map(([k,l])=>field(k,l,draft.profile[k],'profile')).join('')}${uploadControl('profile',undefined,'portrait')}${uploadControl('profile',undefined,'cv')}</div></details><details class="editor-section"><summary>About & skills</summary><div class="editor-fields">${[['about','About me'],['preparation','Additional preparation'],['competencies','Skills (one per line)']].map(([k,l])=>field(k,l,draft[k],'root')).join('')}</div></details>${Object.entries(schemas).map(([scope,s])=>`<details class="editor-section"><summary>${s.label} (${draft[scope].length})</summary>${draft[scope].map((item,i)=>{
   const previewImg = item.thumbnail || item.image || (item.url && /\.(jpg|jpeg|png|webp)($|\?)/i.test(item.url) ? item.url : '');
   return `<div class="editor-item"><div class="admin-item-header">${previewImg?`<img class="admin-item-thumb" src="${esc(previewImg)}" alt="Preview">`:''}<div class="admin-item-header-meta"><h3>${esc(item.title||'New entry')}</h3><span class="admin-item-type">${esc(item.category||s.label)}</span></div></div><div class="editor-fields">${Object.entries(s.fields).map(([k,l])=>field(k,l,item[k],scope,i)).join('')}${['certificates','gallery'].includes(scope)?uploadControl(scope,i,'image'):''}${scope==='resources'?`${uploadControl(scope,i,'url')}${uploadControl(scope,i,'image')}`:''}</div><button class="button danger" data-remove="${scope}" data-index="${i}">Remove entry</button></div>`;
  }).join('')}<button class="button secondary" data-add="${scope}">Add ${s.label.toLowerCase()} entry</button></details>`).join('')}<details class="editor-section"><summary>Private source files</summary><p>Store raw student work, permission records and mentor notes here. These files require owner authentication and are never attached to a public page.</p><label>Private file (maximum 6 MB)<input id="private-upload" type="file" accept=".pdf,.docx,.pptx,.jpg,.jpeg,.png,.webp"></label><p id="private-status" role="status"></p></details><details class="editor-section"><summary>Restore an exported draft</summary><p class="admin-note">Restoring replaces this workspace draft. It does not publish automatically.</p><label>Draft JSON file<input type="file" id="import-draft" accept=".json,application/json"></label></details><dialog class="preview-dialog" aria-label="Preview unpublished portfolio"><div class="dialog-toolbar"><label>Page<select id="preview-route">${Object.entries(routes).filter(([r])=>!['admin','404'].includes(r)).map(([r,m])=>`<option value="${r}">${esc(m.nav||m.title)}</option>`).join('')}</select></label><span>Unpublished preview</span><button class="button light" id="close-preview">Close preview</button></div><div id="preview-content"></div></dialog>`;
@@ -71,8 +94,9 @@ function editor(){
  document.querySelector('#preview-route').onchange=e=>renderPreview(e.target.value);
  document.querySelector('#close-preview').onclick=()=>document.querySelector('dialog').close();
  document.querySelector('#preview-content').onclick=e=>{if(e.target.closest('a,button,form'))e.preventDefault()};
+ document.querySelector('#check-release').onclick=checkRelease;
  document.querySelector('#publish').onclick=async()=>{
-  try{validateContent(draft);if(!confirm('Publish this draft to your public portfolio?'))return;setBusy(true);status('Publishing…');draft.schemaVersion=CURRENT_SCHEMA_VERSION;const row=await saveContent(draft,session.access_token,version);version=row.updated_at;dirty=false;status('Saved to the published-content database. Static pages and the résumé update after a website rebuild. Scheduled checks refresh GitHub Pages; verify the Vercel release separately before sharing your primary address.');}
+  try{validateContent(draft);if(!confirm('Save this draft as the published record? The website updates after a successful deployment.'))return;setBusy(true);status('Publishing…');draft.schemaVersion=CURRENT_SCHEMA_VERSION;const row=await saveContent(draft,session.access_token,version);version=row.updated_at;dirty=false;editor();status('Saved to the published-content database. Static pages and the résumé update after a website rebuild. Scheduled checks refresh GitHub Pages; verify the Vercel release separately before sharing your primary address.');}
   catch(err){status(err.message)}finally{setBusy(false)}
  };
  document.querySelector('#logout').onclick=async()=>{if(dirty&&!confirm('Discard unpublished changes and sign out? Export first if you want to keep them.'))return;try{await signOut(session.access_token)}catch{}session=null;draft=null;dirty=false;location.reload()};

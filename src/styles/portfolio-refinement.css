@@ -1,0 +1,190 @@
+/* Warm Atlas, with a portrait and a compact lesson index. */
+@media screen {
+ .atlas-stage {min-height:0}
+ .atlas-edge-label,.atlas-scene-meta>span {display:none}
+ .atlas-field {opacity:.4}
+ .atlas-mode-copy {min-height:0}
+ .atlas-person {grid-template-columns:minmax(0,1fr);gap:10px}
+ .atlas-person>h1,.atlas-person>.hero-role {grid-column:1}
+ .hero-identity {grid-row:1;grid-column:2;align-self:start}
+ .hero-identity .hero-avatar {
+   width:clamp(190px,20vw,305px);height:auto;aspect-ratio:360/437;
+   border:7px solid var(--sheet);border-radius:48% 48% 12px 12px;
+   box-shadow:0 14px 32px #38281f24;object-fit:cover
+ }
+ .hero-content.hero-text-only {grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px 5%;padding:138px 0 100px;align-items:center}
+ .hero-copy {grid-row:1/3;grid-column:1}
+ .hero-featured-evidence {grid-row:2;grid-column:2;display:grid;align-items:center;
+   grid-template-columns:29% minmax(0,1fr);gap:16px;rotate:0deg;padding:16px;
+   max-width:440px;justify-self:center;box-shadow:5px 6px 0 #38281f30}
+ .hero-featured-image {padding:2px}
+ .hero-featured-preview {height:auto;aspect-ratio:1;object-fit:contain}
+ .hero-featured-body .eyebrow {font-size:.78rem;letter-spacing:.025em;margin:0 0 6px}
+ .hero-featured-body h2 {font-size:clamp(1.2rem,1.6vw,1.55rem);margin:0 0 6px}
+ .hero-featured-meta,.hero-featured-link {font-size:.9rem}
+ .hero-featured-meta {margin:0}
+ .hero-featured-link {border:0;text-decoration:underline;text-underline-offset:5px}
+ .opening-hero h1 {font-size:clamp(3.2rem,6vw,5.8rem);line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
+ .hero-role {font-size:clamp(1.25rem,2vw,1.7rem)}
+ .atlas-title {margin:24px 0 12px;font-size:clamp(1.35rem,2vw,1.8rem)}
+ .atlas-controls {margin:0 0 20px}
+ .hero-statement {max-width:36ch;font-size:clamp(1.18rem,1.65vw,1.48rem);line-height:1.43;margin-bottom:14px}
+ .hero-teaching-scope {max-width:52ch}
+ .hero-joining {margin:18px 0 24px}
+ .hero-joining strong {background:var(--scene-ink);color:#38281f}
+ .opening-hero[data-atlas-mode=student] .hero-joining strong {color:#fff5e7}
+ .atlas-stage-footer {bottom:14px}
+ .portfolio-summary {min-height:0;padding:clamp(45px,6vw,80px) var(--gutter);scroll-margin-top:90px}
+ .portfolio-summary::before,.portfolio-summary::after {display:none}
+ .summary-paper {text-align:left;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px 6%}
+ .summary-paper h2 {font-size:clamp(2rem,4vw,3.65rem);margin:0;line-height:1.09}
+ .summary-description {font-size:1.05rem;line-height:1.65;margin:0;padding:0;max-width:59ch}
+ .summary-scroll {margin:0;justify-self:start}
+ .summary-paper .summary-byline {margin:0;grid-column:1/-1;letter-spacing:.1em}
+ .summary-paper .summary-availability {margin:0;grid-column:2;grid-row:3;justify-self:start}
+ .hiring-essentials,.identity-room,.home-contact {padding-block:clamp(32px,5vw,70px)}
+ .home-journey .journey-card,.selected-evidence-card {padding-block:24px}
+ .home-journey .journey-card .journey-sentence {max-width:62ch}
+ .hero-learning-records li {gap:6px}
+ .portfolio-links {display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;padding-block:12px}
+ .portfolio-links a {display:inline-flex;align-items:center;min-height:44px;gap:6px;font-weight:600;font-size:1rem;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+ .portfolio-links a:hover {color:var(--accent-hover)}
+ .site-footer .portfolio-links {border-top:1px solid var(--line-strong)}
+ .postcard-details .portfolio-links {margin-top:14px}
+ main :is(.resource-row,.gallery-card,.experience-row,details,.collection-tools) {scroll-margin-top:120px}
+ main :is(.collection-tools input,.filter) {font-size:1rem}
+ .collection-tools .filters {gap:8px;flex-wrap:wrap}
+ .collection-tools .filter {min-height:44px;border-radius:22px;padding:8px 16px}
+ .collection-tools .filter[aria-pressed=true] {color:#fffdf8;background:#8f2d1b}
+ .collection-tools .filter:focus-visible {outline:3px solid #8f2d1b;outline-offset:3px}
+ .resource-row .resource-thumb,.certificate-image .archive-cert-img {object-fit:contain}
+ main :is(.resource-desc,.milestone-summary,.experience-reflection p,.profile-page p,.resume-web-summary p) {max-width:66ch;line-height:1.65}
+ main :is(.resource-row,.experience-row,.certificate-card) .card-meta {font-size:1rem;line-height:1.5;color:var(--muted)}
+ .resource-row .card-actions,.experience-actions {gap:12px 20px;flex-wrap:wrap}
+ .resource-row .card-actions a,.experience-actions a,.gallery-card a.text-link {min-height:44px;display:inline-flex;align-items:center}
+ .experience-video video {width:100%;height:auto;aspect-ratio:4/3;background:var(--ink)}
+ .experience-video {max-width:640px;margin:0 auto}
+ .experience-video figcaption {font-size:1rem;line-height:1.55}
+ .experience-video button {background:none;color:var(--accent);min-height:44px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;cursor:pointer}
+ .video-links {display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+ .professional-note {max-width:50ch;font-size:1rem}
+ .site-footer .footer-top {padding-bottom:20px}
+ @media (max-width:1000px){
+   .hero-content.hero-text-only {gap:18px 4%;grid-template-columns:minmax(0,1fr) 300px;padding-top:114px}
+   .hero-featured-evidence {grid-template-columns:minmax(0,1fr)}
+   .hero-featured-preview {height:112px;aspect-ratio:auto}
+   .atlas-controls button {min-width:120px;padding-inline:14px}
+   .hero-copy>.actions {flex-wrap:wrap}
+   .opening-hero .button {padding-inline:14px}
+   .summary-paper {grid-template-columns:minmax(0,1fr);gap:16px}
+   .summary-paper .summary-availability {grid-column:1;grid-row:auto;order:2}
+ }
+ @media(max-width:760px){
+   .atlas-stage {display:grid;grid-template-columns:minmax(0,1fr);padding:98px 0 26px;row-gap:16px}
+   .hero-content.hero-text-only {display:contents}
+   .hero-copy {display:grid;width:calc(100% - 44px);grid-template-columns:minmax(0,1fr);grid-row:1;padding:0;align-items:start;justify-items:start}
+   .atlas-person {padding-left:102px;min-height:110px;align-content:center;gap:5px}
+   .hero-identity {position:absolute;left:22px;top:98px;grid-column:auto;grid-row:auto;z-index:1;width:88px}
+   .hero-identity .hero-avatar {width:88px;height:108px;border-width:3px;border-radius:44px 44px 6px 6px}
+   .opening-hero h1 {font-size:clamp(2.3rem,10.5vw,3rem);letter-spacing:-.055em}
+   .hero-role {font-size:1.05rem;line-height:1.3}
+   .atlas-title {margin:18px 0 12px;font-size:1.28rem}
+   .atlas-controls {margin-bottom:16px;padding:3px}
+   .atlas-controls button {min-width:0;min-height:44px;padding-inline:16px}
+   .hero-statement {font-size:1.09rem;margin-bottom:10px;max-width:40ch}
+   .hero-joining {gap:6px 12px;margin:14px 0}
+   .hero-joining span:last-child {flex-basis:auto}
+   .hero-copy>.actions {max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+   .hero-copy>.actions>.button {min-width:0;font-size:.92rem;padding-inline:8px;gap:6px}
+   .hero-featured-evidence {grid-row:2;grid-column:1;grid-template-columns:27% minmax(0,1fr);margin:4px auto;padding:14px;gap:14px;width:calc(100% - 44px)}
+   .hero-featured-preview {height:100px}
+   .hero-featured-body h2 {font-size:1.18rem}
+   .hero-featured-link {padding:0}
+   .atlas-stage-footer {grid-row:3;margin-top:0;padding:0}
+   .portfolio-summary {padding:36px 22px}
+   .summary-paper .summary-byline {font-size:.85rem}
+   .summary-description {font-size:1rem}
+   .portfolio-links {gap:0 18px}
+   .resources-page .evidence-desk {padding-bottom:0;border:0;margin-bottom:8px}
+   .resources-page .evidence-desk .desk-label {display:none}
+   .resources-page .collection-tools {border-top:0}
+   .resources-page .collection-tools input {background:var(--sheet)}
+   .resources-page .collection-count {margin-bottom:12px}
+   .portfolio-links a {scroll-margin-bottom:95px}
+   .evidence-desk .lead {font-size:1rem;line-height:1.5;margin:10px 0}
+   .collection-tools .filter {font-size:.89rem;padding-inline:12px}
+   .collection-tools {margin-block:0;padding-block:12px}
+   .resources-page .catalogue-layout {gap:16px}
+   .resource-row .card-actions {gap:8px 16px}
+ }
+ @media(max-width:359px){
+   .atlas-person {padding-left:84px}
+   .hero-identity,.hero-identity .hero-avatar {width:72px}
+   .hero-identity .hero-avatar {height:90px}
+   .hero-role {font-size:1rem}
+   .hero-copy>.actions {grid-template-columns:minmax(0,1fr)}
+   .atlas-controls button {padding-inline:12px}
+   .hero-featured-evidence {grid-template-columns:1fr}
+ }
+}
+
+@media screen {
+ body[data-route=home] :is(.selected-evidence,.home-journey,.home-education,.home-philosophy,.professional-learning,.home-contact) {padding-block:clamp(38px,5vw,72px)}
+ body[data-route=home] .selected-evidence-card {padding-block:26px}
+ .digital-work {padding-top:22px}
+ .postcard-details .digital-work h2 {font-size:1.35rem;margin:0 0 10px;line-height:1.3}
+ .postcard-details .digital-work p {font-size:1rem;line-height:1.55;margin:0}
+ .postcard-details .digital-work .portfolio-links {margin:0}
+ :is(.study-notes,.experience-video) button:focus-visible,main summary:focus-visible {outline:3px solid #8f2d1b;outline-offset:3px}
+ .resource-row .resource-desc:has(+.study-notes[open]) {display:none}
+ .study-notes h4 {text-wrap:pretty}
+ @media(max-width:760px) {
+   body[data-route=home] .selected-evidence-card .evidence-card-media {width:112px;height:128px}
+   body[data-route=home] .identity-pair {gap:28px}
+   body[data-route=home] .identity-room-heading {margin-bottom:24px}
+   body[data-route=home] .journey-card {padding-block:18px}
+ }
+}
+@media print {.portfolio-links,.video-links {display:none}}
+
+@media screen {
+ .filter-options,.pack-choice,#reading-pack:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+ .filter-options {grid-column:1/-1}
+ .filter-options button,#reading-pack button {cursor:pointer;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:.95rem;font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+ .filter-options button:disabled {color:var(--muted);text-decoration:none;cursor:default}
+ .filter-options span {font-size:.9rem}
+ .pack-choice {margin-top:12px;gap:10px;cursor:pointer;font-size:1rem;min-height:44px}
+ .pack-choice input {width:21px;height:21px;accent-color:#8f2d1b}
+ #reading-pack {position:sticky;top:92px;background:var(--sheet);z-index:3;padding:6px 14px;border:1px solid var(--line-strong);border-radius:8px;font-size:.95rem}
+ .catalogue-files:has(#reading-pack:not([hidden])) .resource-row :is(summary,a,input) {scroll-margin-top:220px}
+ .study-notes {border-block:1px solid var(--line-strong);margin:18px auto;line-height:1.6;font-size:1rem;max-width:64ch}
+ .study-notes summary {font-weight:700;color:var(--accent);padding:12px 0;cursor:pointer}
+ .study-notes h4 {font-size:1.1rem;line-height:1.4;margin:16px 0 8px}
+ .study-notes p {margin:0 0 16px;line-height:1.6;font-size:1rem}
+ .study-notes table {width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+ .study-notes caption {font-size:.9rem;color:var(--muted);text-align:left}
+ .study-notes td,.study-notes th {padding:8px 0;border-bottom:1px solid var(--line-strong);text-align:left}
+ .study-notes td:last-child,.study-notes th:last-child {text-align:right}
+ .study-notes meter {vertical-align:middle;width:clamp(36px,35%,140px);accent-color:var(--accent)}
+ .study-notes meter::-webkit-meter-optimum-value {background:#8f2d1b}
+ .study-notes table+p {margin-top:16px}
+ .gallery-card figcaption a.text-link {display:inline-flex;width:auto;margin-top:12px}
+ .deployment-state {padding-block:14px;border-bottom:1px solid var(--line-strong);font-size:1rem}
+ .deployment-state p {margin:8px 0}
+ #pack-printout {display:none}
+ @media(max-width:760px) {
+   #reading-pack {top:76px;gap:4px 14px}
+   .collection-tools .filter-options {gap:0 18px}
+   .collection-tools {gap:8px}
+ }
+}
+@media print {
+ body:has(#pack-printout)>:not(#pack-printout),#reading-pack,.pack-choice {display:none!important}
+ #pack-printout {display:block}
+ #pack-printout h1 {font-size:20pt}
+ #pack-printout h2 {font-size:14pt}
+ #pack-printout article {break-inside:avoid;border-top:1px solid #777;padding-block:12pt;margin-top:14pt}
+ #pack-printout p {margin-block:6pt}
+ #pack-printout a {display:block;overflow-wrap:anywhere;color:#24221f;margin:5pt 0}
+ #pack-printout a::after {content:" · " attr(href);font-size:9pt}
+}

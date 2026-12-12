@@ -1,0 +1,22 @@
+{
+  "name": "Teacher portfolio portrait and reading pack",
+  "scope": "project",
+  "project": "teacher-portfolio",
+  "origin": "project-reference",
+  "source_project": "https://github.com/krishnamahato704-spec/E-portfolio",
+  "mode": "light",
+  "tokens": {
+    "background": "#F5F1E7", "surface": "#FFFDF8", "text": "#24221F",
+    "muted": "#584D43", "accent": "#8F2D1B", "accentHover": "#6F2418",
+    "onAccent": "#FFFDF8", "border": "#7B6353", "focus": "#8F2D1B", "soft": "#E4C5AF"
+  },
+  "typography": {"heading_family": "Manrope", "body_family": "Manrope"},
+  "style_rules": {
+    "opening": "Use the project contour field on #9E3D2D with #FFF5E7 text. Set the portrait above the upright lesson paper in the second column of a 1.55 to 1 grid. Use a 360 by 437 crop and 7px paper rim, arch top and 12px bottom radius. Set the width to 20vw between 190 and 305px.",
+    "type": "Local Manrope. The name uses 6vw between 3.2 and 5.8rem at a 1.04 line height and -.055em tracking. Keep the opening statement within 36ch. Use a 1.6 line height and at most 64ch for study text. Use tabular numbers with a shared scale for charts.",
+    "mobile": "At 760px stack the lesson below the actions. Place an 88 by 108px portrait beside the name with 22px page gutters. Below 360px use a 72 by 90px portrait and stack the two actions.",
+    "evidence": "Separate study notes with thin rules and a dark terracotta summary. Use 44px filter controls with 22px corners. Use #8F2D1B and #FFFDF8 for the selected filter. Keep document thumbnails upright and contained. Print the selection on plain A4 with original URLs.",
+    "rights": "Project CSS. Existing locally hosted Manrope with its SIL OFL notice. No personal content, images or font files included."
+  },
+  "tags": ["warm", "atlas", "portrait", "evidence", "oat", "manrope"]
+}

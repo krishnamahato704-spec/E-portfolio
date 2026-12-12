@@ -76,6 +76,26 @@ export const defaultContent = {
   ],
   "experiences": [
     {
+      "id": "amity-global-cambridge",
+      "type": "Seven-day internship · Cambridge Certificate Course for Pre-Service Teachers",
+      "title": "Cambridge Teaching Internship · Amity Global School",
+      "period": "26 November–4 December 2026",
+      "points": [
+        "Co-taught Lower Secondary lessons on adaptation in biomes and systems of governance.",
+        "Led oral revision on Asia and Europe and helped review Money and Trade."
+      ],
+      "status": "Completed",
+      "summary": "Completed a seven-day school placement between 26 November and 4 December 2026 in Cambridge Lower Secondary Humanities, as part of the Cambridge Certificate Course for Pre-Service Teachers at Amity Institute of Education.",
+      "category": "Teaching",
+      "duration": "7",
+      "videoUrl": "https://krishnamahato704-spec.github.io/E-portfolio/assets/evidence/cambridge-internship-2026.mp4",
+      "reflection": "I observed Humanities lessons and prepared lesson plans, worksheets and assessment tasks, including a government budget case study and a worksheet on the Marathas. I kept daily work logs and a reflective journal, completed course task files, and recorded my mentors’ feedback on lesson pacing, board use and student participation.",
+      "institution": "Amity Global School, Sector 46, Gurugram",
+      "videoPoster": "https://krishnamahato704-spec.github.io/E-portfolio/assets/evidence/cambridge-internship-2026.jpg",
+      "durationUnit": "Days",
+      "reflectionLabel": "COURSEWORK AND REFLECTION"
+    },
+    {
       "id": "panchsheel",
       "title": "School Internship · Panchsheel Balak Inter-College",
       "institution": "Panchsheel Balak Inter-College",
@@ -489,7 +509,7 @@ export function mergeContent(live = {}) {
     }
     return merged;
   });
-  if(!live.schemaVersion && Array.isArray(live.experiences) && result.experiences.length===2 && ['pehchaan','observation'].every(id=>result.experiences.some(e=>e.id===id)))result.experiences.unshift(structuredClone(defaultContent.experiences[0]));
+  if(!live.schemaVersion && Array.isArray(live.experiences) && result.experiences.length===2 && ['pehchaan','observation'].every(id=>result.experiences.some(e=>e.id===id)))result.experiences.unshift(structuredClone(defaultContent.experiences.find(e=>e.id==='panchsheel')));
   if(Array.isArray(live.certificates))result.certificates=live.certificates.map(c=>{
     const original=defaultContent.certificates.find(x=>x.image===c.image);
     const legacy=['Graduation certificate','Pehchaan internship certificate','Webinar certificate','Seminar participation certificate'];
