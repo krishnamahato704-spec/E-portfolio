@@ -6,6 +6,8 @@ The published record had a Cambridge placement that the repository default lacke
 
 At the time of review the public Supabase content, the local default and both production manifests had the same SHA-256 content digest, `875e06a769404964d11beaeb2c70328419425e83280c790f61696778ab61dc4c`. Each production host identified source `2c774afac8eb`. Both homepages used the primary Vercel canonical URL and lacked the direct PDF link.
 
+Public pages open without signing in. They have no links to editing controls. The existing Studio route still verifies the configured owner before loading the editor. Server-side row and storage policies control writes independently of the navigation. No authentication or policy changes are part of this release.
+
 The portrait-led opening gives the name more room beside the photograph at 390px than the alternative with a larger lesson sheet. Reading areas keep the existing local Manrope and project colours. The alternative and before/after screenshots stay out of the public application.
 
 ## Evidence and media

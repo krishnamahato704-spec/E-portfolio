@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defaultContent} from '../src/content.js';
-import {view} from '../src/views.js';
+import {view,header,footer,routes} from '../src/views.js';
 import {uploadFile} from '../src/cloud.js';
 import {resumeUrl} from '../src/view-helpers.js';
 
@@ -59,4 +59,14 @@ test('Private source uploads use authenticated storage and never the public evid
   assert.match(path,/\/storage\/v1\/object\/authenticated\/portfolio-private-source\/source\//);
   assert.doesNotMatch(path,/\/public\//);
  }finally{globalThis.fetch=original;}
+});
+
+test('The public portfolio requires no sign-in and keeps owner controls off visitor pages',()=>{
+ for(const route of Object.keys(routes).filter(r=>r!=='admin')){
+  const html=header(route,'../',defaultContent)+view(route,defaultContent,'../')+footer('../',defaultContent);
+  assert.doesNotMatch(html,/href="[^"]*\/admin\/|Owner sign in|id="login-form"|id="publish"|type="password"/i);
+ }
+ const studio=view('admin',defaultContent,'../');
+ assert.match(studio,/id="login-form"/);
+ assert.doesNotMatch(studio,/id="publish"/);
 });
