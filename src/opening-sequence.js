@@ -76,7 +76,7 @@ export function initPortfolioOpening(root=globalThis.document?.querySelector('#m
   const ring=doc.createElement('div');ring.className='opening-iris-ring';
   const innerRing=doc.createElement('div');innerRing.className='opening-iris-ring opening-iris-ring-inner';
   const bounds=stage.getBoundingClientRect(),width=Math.max(1,bounds.width),height=Math.max(1,bounds.height);
-  openingSize={width,height};
+  openingSize={width:win.innerWidth,height:win.innerHeight};
   const layers=irisLayerPaths(width,height),{radius,paperRadius}=layers;
   const closedIris=layers.closed,openIris=layers.paper;
   const supportsIris=Boolean(win.CSS?.supports?.('clip-path',closedIris)&&win.CSS.supports('clip-path',openIris));
@@ -133,7 +133,17 @@ export function initPortfolioOpening(root=globalThis.document?.querySelector('#m
   for(const [i,element] of [...hero.querySelectorAll('.atlas-controls,.hero-statement,.hero-study,.hero-joining,.hero-copy>.actions')].entries()){
    animate(element,[{opacity:.75,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,delay:1650+i*55,easing:easeOut});
   }
-  timer=win.setTimeout(()=>{if(active&&generation===id)finish('completed');},2600);
+  // Keep replay at normal speed. A repeat visit in this tab needs less delay.
+  let rate=1;
+  if(!explicit){
+   try{
+    const key='portfolio-intro-played';
+    if(win.sessionStorage.getItem(key))rate=2;
+    else win.sessionStorage.setItem(key,'1');
+   }catch{ /* Storage is optional. */ }
+  }
+  if(rate!==1)animations.forEach(animation=>{animation.playbackRate=rate;});
+  timer=win.setTimeout(()=>{if(active&&generation===id)finish('completed');},2600/rate);
   // A defensive bound leaves the full page exposed even if an engine stalls.
   Promise.allSettled([...animations].map(animation=>animation.finished)).then(()=>{if(active&&generation===id)finish('completed');});
   if(manual)skip.focus({preventScroll:true});
@@ -152,11 +162,12 @@ export function initPortfolioOpening(root=globalThis.document?.querySelector('#m
  win.addEventListener('scroll',()=>{if(active)finish('scrolled');},{...options,passive:true});
  win.addEventListener('resize',()=>{
   if(!active||!openingSize)return;
-  const bounds=stage.getBoundingClientRect();
-  // Initial mobile viewport notifications need not change the stage at all.
-  if(Math.abs(bounds.width-openingSize.width)>1||Math.abs(bounds.height-openingSize.height)>1)finish('resized');
+  // A delayed initial resize can coincide with fonts changing the height of
+  // the copy. Only an actual viewport change should interrupt the opening.
+  if(Math.abs(win.innerWidth-openingSize.width)>1||Math.abs(win.innerHeight-openingSize.height)>1)finish('resized');
  },{...options,passive:true});
- const preferencesChanged=()=>{if(active)finish('preferences');syncReplay();};
+ // Network estimates can change several times during a normal page load.
+ const preferencesChanged=()=>{if(active&&limited())finish('preferences');syncReplay();};
  preference.addEventListener('change',preferencesChanged,options);
  connection?.addEventListener?.('change',preferencesChanged,options);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&active)finish('hidden');},options);

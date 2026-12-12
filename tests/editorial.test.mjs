@@ -7,7 +7,8 @@ import {view,header} from '../src/views.js';
 
 test('Home puts teaching evidence before education while About preserves the full academic timeline',()=>{
  const c=structuredClone(defaultContent);
- c.experiences[0].duration='12';c.experiences[0].institution='Owner school';
+ const school=c.experiences.find(e=>e.id==='panchsheel');
+ school.duration='12';school.institution='Owner school';
  const home=view('home',c);
  const profile=view('profile',c);
  assert.ok(profile.indexOf('2025–Present')<profile.indexOf('2018–2021'));

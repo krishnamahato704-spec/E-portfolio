@@ -40,7 +40,7 @@ test('Home keeps current studies and the latest completed degree when records ar
 test('End dates sort internships within the same year and current work comes first',()=>{
  const shuffled=[...defaultContent.experiences].reverse();
  const before=structuredClone(shuffled);
- assert.deepEqual(sortExperiences(shuffled).map(record=>record.id),['panchsheel','pehchaan','observation']);
+ assert.deepEqual(sortExperiences(shuffled).map(record=>record.id),['amity-global-cambridge','panchsheel','pehchaan','observation']);
  assert.deepEqual(shuffled,before);
  const custom=[
   {id:'old',title:'Old',period:'December 2025',status:'Completed'},

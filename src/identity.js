@@ -95,8 +95,9 @@ export function initBackgroundFilm() {
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       if (events.signal.aborted) return;
-      // A boundary touching the viewport can be intersecting with zero area.
-      visible = entries[0].isIntersecting && entries[0].intersectionRatio > 0;
+      // WebKit can leave a fractional pixel visible after an anchor scroll.
+      // Match the observer threshold so that sliver cannot keep decoding video.
+      visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.01;
       if (visible) resume();
       else {
         waitingForFragment = false;

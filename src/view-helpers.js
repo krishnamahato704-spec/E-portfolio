@@ -55,7 +55,7 @@ export function img(url,alt,base,cls='',priority=false,deferred=false){
  const src=imageUrl(url,base);
  const local=src.startsWith(base+'assets/')?src.slice(base.length):'';
  const dimensions=imageDimensions[local];
- const responsive=local==='assets/portrait.webp'?`srcset="${esc(base)}assets/portrait-360.webp 360w, ${esc(base)}assets/portrait-720.webp 720w, ${esc(src)} 1154w" sizes="${cls==='hero-avatar'?'(max-width: 760px) 100px, 144px':cls==='contact-avatar'?'90px':cls==='profile-portrait-photo'?'(max-width: 760px) 70vw, 340px':'(max-width: 650px) 140px, 180px'}"`:local==='assets/evidence/mock-election-activity.webp'?`srcset="${esc(base)}assets/previews/mock-election-activity-360.webp 360w, ${esc(base)}assets/previews/mock-election-activity-720.webp 720w, ${esc(src)} 1024w" sizes="(max-width: 760px) 90vw, 450px"`:'';
+ const responsive=local==='assets/portrait.webp'?`srcset="${esc(base)}assets/portrait-360.webp 360w, ${esc(base)}assets/portrait-720.webp 720w, ${esc(src)} 1154w" sizes="${cls==='hero-avatar'?'(max-width: 760px) 100px, 305px':cls==='contact-avatar'?'90px':cls==='profile-portrait-photo'?'(max-width: 760px) 70vw, 340px':'(max-width: 650px) 140px, 180px'}"`:local==='assets/evidence/mock-election-activity.webp'?`srcset="${esc(base)}assets/previews/mock-election-activity-360.webp 360w, ${esc(base)}assets/previews/mock-election-activity-720.webp 720w, ${esc(src)} 1024w" sizes="(max-width: 760px) 90vw, 450px"`:'';
  return src?`<img class="${cls}" ${deferred?'data-src':'src'}="${esc(src)}" ${deferred?responsive.replace('srcset=','data-srcset='):responsive} alt="${esc(alt)}" ${dimensions?`width="${dimensions[0]}" height="${dimensions[1]}"`:''} ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async">`:'';
 }
 export function heading(label,title,desc=''){return `<header class="page-heading"><p class="eyebrow">${label}</p><h1>${title}</h1>${desc?`<p class="lead">${desc}</p>`:''}</header>`;}
@@ -63,9 +63,9 @@ export function sectionHead(label,title,aside=''){return `<div class="section-he
 export function qualificationRows(c){return sortQualifications(c.qualifications).map(q=>`<article class="qualification"><p class="period">${esc(q.period)}</p><div><h3>${esc(q.title)}</h3><p>${esc(q.place)}</p>${q.note?`<p class="small">${esc(q.note)}</p>`:''}${q.expected?`<p class="small">Expected completion: ${esc(q.expected)}</p>`:''}</div><span class="status ${/progress/i.test(q.status)?'progress':''}">${esc(q.status)}</span></article>`).join('');}
 export function optionalProfileFacts(c){return recruiterFacts(c).filter(([key])=>['Based in','Work preferences','Target classes','Boards of interest'].includes(key)).map(([label,value])=>`<p><strong>${esc(label)}:</strong> ${esc(value)}</p>`).join('');}
 function stableContent(value){if(Array.isArray(value))return value.map(stableContent);if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(key=>[key,stableContent(value[key])]));return value;}
-export function resumeUrl(c,base){
+export function resumeUrl(c,base,{release=false}={}){
  const custom=safeUrl(c.profile.cv);
  const matches=['profile','qualifications','experiences','competencies','certificates','resources'].every(key=>JSON.stringify(stableContent(c[key]))===JSON.stringify(stableContent(defaultContent[key])));
- return custom||(matches?base+'assets/krishna-mahato-resume.pdf':'');
+ return custom||(release||matches?base+'assets/krishna-mahato-resume.pdf':'');
 }
-export function resumeDownload(c,base){const url=resumeUrl(c,base);return url?`<a class="button primary" href="${esc(url)}" download="krishna-mahato-resume.pdf">Download Résumé PDF <span aria-hidden="true">↓</span></a>`:'<p class="small">Use Print / save as PDF for the current résumé.</p>';}
+export function resumeDownload(c,base,options){const url=resumeUrl(c,base,options);return url?`<a class="button primary" href="${esc(url)}" download="krishna-mahato-resume.pdf">Download Résumé PDF <span aria-hidden="true">↓</span></a>`:'<p class="small">Use Print / save as PDF for the current résumé.</p>';}

@@ -9,16 +9,16 @@ import {galleryRecord,photoBackdrop,photoPlate,pageAtmosphere,studyInterval} fro
 export {routes,esc,safeUrl,imageUrl} from './view-helpers.js?v=editorial-20261004';
 export {header,footer} from './editorial.js?v=editorial-20261004';
 
-export function view(route,c,base='./'){
+export function view(route,c,base='./',options={}){
  const published=publicContent(c);
  const backgroundRoute=['pehchaan','observation'].includes(route)&&!published.experiences.some(x=>x.id===route)?'404':route;
- return pageAtmosphere(published,backgroundRoute,base)+pageView(route,route==='admin'?c:published,base);
+ return pageAtmosphere(published,backgroundRoute,base)+pageView(route,route==='admin'?c:published,base,options);
 }
-function pageView(route,c,base){
+function pageView(route,c,base,options){
  const pages={home:homeView,profile:profileView,resources:resourcesView,credentials:credentialsView,resume:resumeView,contact:contactView,gallery:galleryView,democracy:democracyView};
- if(pages[route])return pages[route](c,base);
+ if(pages[route])return pages[route](c,base,options);
  if(route==='teaching')return teachingView(c,base,philosophySection);
- if(route==='admin')return `<div class="container admin-page distinctive-page"><header class="studio-welcome"><div><p class="eyebrow">Owner workspace</p><h1>Portfolio Studio</h1><p class="lead">Update your profile, teaching experience and files. Changes go live only when you publish.</p></div>${img(c.profile.portrait,'Portrait of '+c.profile.name,base,'contact-avatar')}</header><div id="studio"><form id="login-form" class="studio-signin-card"><h2>Owner Sign In</h2><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button primary" type="submit">Sign in</button><p id="login-status" role="status"></p><p class="small">Changes go live only when you publish.</p></form></div></div>`;
+ if(route==='admin')return `<div class="container admin-page distinctive-page"><header class="studio-welcome"><div><p class="eyebrow">Owner workspace</p><h1>Portfolio Studio</h1><p class="lead">Update your profile, teaching experience and files. Publishing saves the record. The website updates after a successful build.</p></div>${img(c.profile.portrait,'Portrait of '+c.profile.name,base,'contact-avatar')}</header><div id="studio"><form id="login-form" class="studio-signin-card"><h2>Owner Sign In</h2><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button primary" type="submit">Sign in</button><p id="login-status" role="status"></p><p class="small">You can preview changes before publishing.</p></form></div></div>`;
  if(['pehchaan','observation'].includes(route)){
   const e=c.experiences.find(x=>x.id===route);if(!e)return pageView('404',c,base);
   const community=route==='pehchaan';

@@ -11,7 +11,9 @@ test('Home shows the teaching scope and a real lesson before gallery and persona
  const html=view('home',defaultContent,'../');
  const hero=opening(html);
  assert.ok(hero.includes(defaultContent.profile.directTeaching));
- assert.ok(hero.includes(defaultContent.profile.additionalTeaching));
+ const overview=html.match(/<section class="hiring-essentials"[\s\S]*?<\/section>/)[0];
+ assert.ok(overview.includes(defaultContent.profile.additionalTeaching));
+ assert.ok(overview.includes(defaultContent.profile.workPreferences));
  assert.match(hero,/<article class="hero-featured-evidence"/);
  assert.match(hero,/href="\.\.\/teaching\/democracy\/"/);
  assert.match(hero,/assets\/democracy-plan-preview\.webp/);
