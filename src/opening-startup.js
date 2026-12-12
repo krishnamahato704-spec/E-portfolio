@@ -35,7 +35,7 @@
  resume();
  for(const name of ['scroll','hashchange','pagehide','pointerdown','keydown','focusin'])win.addEventListener(name,()=>release('interacted'),{...options,passive:true});
  preference.addEventListener('change',()=>release('preferences'),options);
- connection?.addEventListener?.('change',()=>release('preferences'),options);
+ connection?.addEventListener?.('change',()=>{if(!eligible())release('preferences');},options);
  doc.addEventListener('visibilitychange',resume,options);
  // Other deferred scripts are independent of this opening, including failures
  // while a background tab is still waiting for its first visible frame.

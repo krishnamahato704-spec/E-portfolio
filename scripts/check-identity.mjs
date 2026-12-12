@@ -89,7 +89,15 @@ try{
    record(engine,'No browser exceptions',errors.length===0,errors);await ctx.close();
    const firstPhone=await browser.newContext({viewport:{width:320,height:844},hasTouch:true,...(engine==='firefox'?{}:{isMobile:true})}),phone=await firstPhone.newPage();
    await phone.goto(base,{waitUntil:'domcontentloaded'});
-   await phone.waitForFunction(()=>document.querySelector('.opening-hero')?.dataset.openingState==='completed',null,{timeout:5000});
+   try{
+    await phone.waitForFunction(()=>document.querySelector('.opening-hero')?.dataset.openingState==='completed',null,{timeout:5000});
+   }catch(error){
+    console.error(engine,'Narrow opening',await phone.evaluate(()=>({
+     state:document.querySelector('.opening-hero')?.dataset.openingState,boot:window.__portfolioOpeningBoot?.state,
+     viewport:[innerWidth,innerHeight],scrollY,fonts:document.fonts.status,hidden:document.hidden
+    })));
+    throw error;
+   }
    record(engine,'A narrow phone first shows the original opening with the summary immediately below',await phone.evaluate(()=>{
     const summary=document.querySelector('.portfolio-summary'),hero=document.querySelector('.opening-hero');
     return !!summary&&!!hero&&hero.getBoundingClientRect().top<innerHeight&&hero.nextElementSibling===summary;

@@ -36,7 +36,7 @@
  resume();
  for(const name of ['scroll','hashchange','pagehide','pointerdown','keydown','focusin'])win.addEventListener(name,()=>release('interacted'),{...options,passive:true});
  preference.addEventListener('change',()=>release('preferences'),options);
- connection?.addEventListener?.('change',()=>release('preferences'),options);
+ connection?.addEventListener?.('change',()=>{if(!eligible())release('preferences');},options);
  doc.addEventListener('visibilitychange',resume,options);
  // Other deferred scripts are independent of this opening, including failures
  // while a background tab is still waiting for its first visible frame.
@@ -212,7 +212,8 @@ function initPortfolioOpening(root=globalThis.document?.querySelector('#main'),{
   // the copy. Only an actual viewport change should interrupt the opening.
   if(Math.abs(win.innerWidth-openingSize.width)>1||Math.abs(win.innerHeight-openingSize.height)>1)finish('resized');
  },{...options,passive:true});
- const preferencesChanged=()=>{if(active)finish('preferences');syncReplay();};
+ // Network estimates can change several times during a normal page load.
+ const preferencesChanged=()=>{if(active&&limited())finish('preferences');syncReplay();};
  preference.addEventListener('change',preferencesChanged,options);
  connection?.addEventListener?.('change',preferencesChanged,options);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&active)finish('hidden');},options);

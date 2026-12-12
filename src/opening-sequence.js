@@ -166,7 +166,8 @@ export function initPortfolioOpening(root=globalThis.document?.querySelector('#m
   // the copy. Only an actual viewport change should interrupt the opening.
   if(Math.abs(win.innerWidth-openingSize.width)>1||Math.abs(win.innerHeight-openingSize.height)>1)finish('resized');
  },{...options,passive:true});
- const preferencesChanged=()=>{if(active)finish('preferences');syncReplay();};
+ // Network estimates can change several times during a normal page load.
+ const preferencesChanged=()=>{if(active&&limited())finish('preferences');syncReplay();};
  preference.addEventListener('change',preferencesChanged,options);
  connection?.addEventListener?.('change',preferencesChanged,options);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&active)finish('hidden');},options);
